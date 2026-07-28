@@ -1,0 +1,26 @@
+{
+  "name": "zambia-farm-health-deafrica",
+  "private": true,
+  "version": "0.0.0",
+  "type": "module",
+  "scripts": {
+    "dev": "vite --port 8081",
+    "build": "tsc && vite build",
+    "preview": "vite preview"
+  },
+  "dependencies": {
+    "@navaramap/three": "0.0.1",
+    "@navaramap/three_default_descs": "0.0.1",
+    "@navaramap/three_default_plugin": "0.0.1",
+    "@navaramap/three_plugins": "0.0.1",
+    "postprocessing": "6.38.3",
+    "three": "0.184.0",
+    "three-stdlib": "2.36.1"
+  },
+  "devDependencies": {
+    "@types/geojson": "^7946.0.16",
+    "@types/three": "0.184.0",
+    "typescript": "5.9.3",
+    "vite": "8.0.8"
+  }
+}

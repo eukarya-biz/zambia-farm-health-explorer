@@ -1,0 +1,154 @@
+<!doctype html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Zambia Farm Health Explorer (DE Africa)</title>
+  <script type="module" src="./src/main.ts"></script>
+</head>
+
+<body style="margin: 0; overflow: hidden">
+  <div id="main"></div>
+
+  <div id="ui" style="
+      position: fixed;
+      top: 16px;
+      left: 16px;
+      z-index: 10;
+      font-family: sans-serif;
+      color: white;
+      background: rgba(0, 0, 0, 0.55);
+      padding: 12px 16px;
+      border-radius: 8px;
+      max-width: 300px;
+    ">
+    <div style="font-size: 18px; font-weight: bold;">Zambia Farm Health Explorer (DE Africa)</div>
+    <div style="font-size: 13px; opacity: 0.85; margin-top: 4px; line-height: 1.4;">
+      Real NDVI (vegetation health) data from Digital Earth Africa's 30m
+      satellite archive over farmland east of Lusaka. Green = dense, healthy
+      vegetation; tan = sparse vegetation or bare/stressed soil. Pick a year
+      below to see August of that year, 2019-2025. Bulk-downloaded via WCS
+      and tiled locally.
+    </div>
+
+    <div style="margin-top: 10px; display: flex; align-items: center; gap: 8px;">
+      <span style="font-size: 14px;">Showing August</span>
+      <select id="year-select" style="
+          padding: 6px 10px;
+          border: none;
+          border-radius: 6px;
+          background: rgba(255, 255, 255, 0.15);
+          color: white;
+          font-size: 14px;
+          cursor: pointer;
+        ">
+        <option value="0">2019</option>
+        <option value="1">2020</option>
+        <option value="2">2021</option>
+        <option value="3">2022</option>
+        <option value="4">2023</option>
+        <option value="5">2024</option>
+        <option value="6">2025</option>
+      </select>
+    </div>
+
+    <div style="font-size: 12px; opacity: 0.7; margin-top: 10px;">
+      Hold Shift and drag a box over the map to read real NDVI stats for that
+      patch of land.
+    </div>
+
+    <button id="recenter-btn" style="
+        margin-top: 10px;
+        padding: 8px 12px;
+        border: none;
+        border-radius: 6px;
+        background: rgba(255, 255, 255, 0.15);
+        color: white;
+        font-size: 14px;
+        cursor: pointer;
+      ">
+      Fly to farmland
+    </button>
+  </div>
+
+  <div id="inspect-panel" style="
+      display: none;
+      position: fixed;
+      bottom: 16px;
+      left: 16px;
+      z-index: 10;
+      font-family: sans-serif;
+      font-size: 13px;
+      line-height: 1.5;
+      color: white;
+      background: rgba(0, 0, 0, 0.7);
+      padding: 10px 14px;
+      border-radius: 8px;
+      max-width: 320px;
+    "></div>
+
+  <div id="select-box" style="
+      display: none;
+      position: fixed;
+      z-index: 9;
+      border: 2px dashed #ffdd33;
+      background: rgba(255, 221, 51, 0.15);
+      pointer-events: none;
+    "></div>
+
+  <div id="intro-modal" style="
+      position: fixed;
+      inset: 0;
+      z-index: 20;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      background: rgba(0, 0, 0, 0.55);
+      font-family: sans-serif;
+    ">
+    <div style="
+        max-width: 480px;
+        margin: 16px;
+        background: #1a1a1a;
+        color: white;
+        padding: 24px 28px;
+        border-radius: 12px;
+        line-height: 1.5;
+      ">
+      <div style="font-size: 20px; font-weight: bold;">Zambia Farm Health Explorer</div>
+      <p style="font-size: 14px; opacity: 0.9;">
+        This is a demo built on <b>Navara</b> (a 3D globe/GIS engine) to test
+        whether real satellite vegetation data can be used to monitor
+        farmland health — inspired by a
+        <a href="https://digitalearthafrica.org/en_za/monitoring-32000-hectares-from-lusaka-rinato-space-and-the-satellite-data-behind-zambias-landscape-recovery/"
+           target="_blank" rel="noopener" style="color: #7fd1ff;">
+          Digital Earth Africa / Rinato Space article
+        </a>
+        about using satellite data to monitor 32,000 hectares of farmland
+        recovery east of Lusaka.
+      </p>
+      <p style="font-size: 14px; opacity: 0.9;">
+        The data is real NDVI (vegetation health) from Digital Earth
+        Africa's 30m satellite archive, bulk-downloaded and tiled locally.
+        Pick any year from 2019 to 2025 in the dropdown, and hold Shift and
+        drag a box over any patch of land to read its actual vegetation
+        stats for whichever year is showing.
+      </p>
+      <button id="intro-start" style="
+          margin-top: 8px;
+          padding: 10px 16px;
+          border: none;
+          border-radius: 6px;
+          background: #22aa55;
+          color: white;
+          font-size: 14px;
+          cursor: pointer;
+        ">
+        Start exploring
+      </button>
+    </div>
+  </div>
+</body>
+
+</html>
